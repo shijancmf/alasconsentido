@@ -1387,7 +1387,7 @@ const BOOKS = [];
 (() => {
 const W = 460, H = 613, PAD = 40, EDGE = 40;
 const $ = (s, r = document) => r.querySelector(s);
-const $ = (s, r = document) => [...r.querySelectorAll(s)];
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const strip = h => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -1529,7 +1529,7 @@ function setZ(l, i) {
 }
 
 function fitText() {
-  $('.pt-body', bookEl).forEach(el => {
+  $$('.pt-body', bookEl).forEach(el => {
     let fs = 14.2;
     el.style.setProperty('--fs', fs + 'px');
     const over = () => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1;
@@ -1793,12 +1793,12 @@ function openPanel(id) {
 }
 function closePanels(skipFocus) {
   veil.classList.remove('show');
-  $('.panel').forEach(p => p.classList.remove('show'));
+  $$('.panel').forEach(p => p.classList.remove('show'));
   syncInert();
   if (!skipFocus && panelTrigger && typeof panelTrigger.focus === 'function') panelTrigger.focus();
 }
 veil.addEventListener('click', () => closePanels());
-$('[data-close]').forEach(b => b.addEventListener('click', () => closePanels()));
+$$('[data-close]').forEach(b => b.addEventListener('click', () => closePanels()));
 
 /* Search */
 const INDEX = [];
@@ -1872,7 +1872,7 @@ const SAY = {
   'kid-l': ['¡Hola! Soy Sofía de 8°. Toca los bloques 2027 para explorar 👆', 'En la Escuela Julia Herrera Varas nadie queda fuera 🏫', 'Usa la lupa para buscar cualquier OA o actividad 🔎'],
   'kid-r': ['¡Hola! Soy Matías. Abajo están los 4 Talleres para 7° y 8° 📚', 'Toca los botones + en las páginas para descubrir ejemplos ✨', 'Propuesta pensada para implementar en 2027 en Mejillones 🌊']
 };
-$('.kid').forEach(k => {
+$$('.kid').forEach(k => {
   const key = k.classList.contains('kid-l') ? 'kid-l' : 'kid-r';
   let i = 0, tm;
   k.addEventListener('click', () => {
@@ -1881,7 +1881,7 @@ $('.kid').forEach(k => {
     clearTimeout(tm); tm = setTimeout(() => k.classList.remove('talk', 'wave'), 3800);
   });
 });
-$('.tile').forEach(t => t.addEventListener('click', () => { t.classList.remove('jump'); void t.offsetWidth; t.classList.add('jump'); }));
+$$('.tile').forEach(t => t.addEventListener('click', () => { t.classList.remove('jump'); void t.offsetWidth; t.classList.add('jump'); }));
 setTimeout(() => { const k = $('.kid-r'); if (k && !cur) k.click(); }, 1800);
 
 /* ---------------- Deep link ---------------- */
